@@ -4,7 +4,8 @@ import { join } from "node:path";
 const review =
   "I slowed your spin from six hours to twenty-four so life could catch up; it did, built rockets, and left trash in my front yard.";
 
-if (review.length < 1 || review.length > 140 || review.includes("\n")) {
+const reviewBytes = Buffer.byteLength(review, "utf8");
+if (reviewBytes < 1 || reviewBytes > 140 || review.includes("\n")) {
   throw new Error("review must be one line of at most 140 characters");
 }
 
